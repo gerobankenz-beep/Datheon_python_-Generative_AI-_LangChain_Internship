@@ -1,5 +1,5 @@
-from models import Invoice
-from prompts import create_invoice_prompt
+from models import Invoice, Resume
+from prompts import create_resume_prompt
 from pydantic import ValidationError
 import json
 from gemini_client import generate_structured_response
@@ -20,4 +20,23 @@ def extract_invoice(invoice_text):
 
         return invoice
     except (JSONDecodeError, ValidationError) as e:
-        raise e 
+        print(e)
+
+def extract_resume(resume_text):
+
+    prompt = create_resume_prompt(resume_text)
+
+    response_schema = Resume.model_json_schema()
+
+    response = generate_structured_response(prompt, response_schema)
+
+    try:
+        resume_obj = json.loads(response.text)
+
+        resume = Resume.model_validate(resume_obj)
+
+        return resume
+    except (JSONDecodeError, ValidationError) as e:
+        print(e)
+
+      

@@ -50,3 +50,19 @@ def create_invoice_prompt(invoice_text):
     """
 
     return prompt
+
+def create_resume_prompt(resume_text):
+
+    prompt = f"""
+
+    Your are a professional resume extractor, extract the following details
+    . full name
+    . email
+    . skills
+    . education
+    . experince record
+
+    resume: {resume_text}
+    """
+
+    return prompt
