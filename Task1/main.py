@@ -17,6 +17,11 @@ while True:
 
         invoice_text = input("\nEnter invoice text: ")
 
+        # validation against empty entry
+        if not invoice_text.strip():
+            print("Invoice field cannot be empty!\n")
+            continue
+
         try:
             invoice = extract_invoice(invoice_text)
 
@@ -46,6 +51,12 @@ while True:
 
         resume_text = input("\nEnter resume text: ")
 
+        if not resume_text.strip():
+            print("Resume field cannot be empty!\n")
+            continue
+
+
+
         try:
             resume = extract_resume(resume_text)
 
@@ -63,7 +74,7 @@ while True:
             print(e)
 
     elif choice == "3":
-        print("Thanks for time! 🙏🙏")
+        print("Thank you for using AI Document Extractor!")
         break
 
     else:
