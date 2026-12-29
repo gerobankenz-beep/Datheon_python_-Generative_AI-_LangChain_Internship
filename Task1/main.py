@@ -29,6 +29,9 @@ while True:
             print(f"Invoice Date: {invoice.invoice_date}")
             print(f"Customer Name: {invoice.customer_name}")
             print(f"Currency: {invoice.currency}")
+            print(f"Items: {invoice.items}")
+            print(f"Total: {invoice.total_amount}")
+
 
             for item in invoice.items:
                 print(f"Item Name: {item.item_name}\n Price: {item.unit_price}\n Qty: {item.quantity}\n")
@@ -62,11 +65,27 @@ while True:
 
             print(f"Full name: {resume.full_name}")
             print(f"Email: {resume.email}")
+            print(f"Contact: {resume.phone}")
+            print(f"Location: {resume.location}")
+            print(f"Professional Summary: {resume.professional_summary}")
+
+            #prints education details as a list
+            for education in resume.education:
+                print(f"Instition name: {education.institution}")
+                print(f"Qualification attained: {education.qualification}\n")
+
+            for experience in resume.experience:
+                print(f"Experience:\n - {experience}")
+
+            for certification in resume.certifications:
+                print(f"Certifications:\n - {certification}")
             
-            for item in resume.skills:
-                print(f"->{item}")
+            for skill in resume.skills:
+                print(f"My Skills \n- {skill}")
 
         except ValidationError as e:
+            print("Resume Validation failed!")
+            print("Please check the Resume information")
             print(e)
         except JSONDecodeError as e:
             print(e)
